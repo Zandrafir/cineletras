@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineLetras</title>
+  <meta name="description" content="Plataforma de curtas-metragens das aulas de Língua Portuguesa." />
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="icon" href="imagens/icone.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <a class="logo" href="#/" aria-label="Página inicial">
+      <span class="logo-marca" aria-hidden="true"><i class="tri"></i></span>
+      <span class="logo-nome" id="logoNome">CineLetras</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#/" data-rota="inicio">Início</a>
+      <a href="#/catalogo" data-rota="catalogo">Catálogo</a>
+      <a href="#/minha-lista" data-rota="minha-lista">Minha lista</a>
+    </nav>
+    <div class="busca" id="busca">
+      <button class="busca-botao" id="buscaBotao" aria-label="Buscar"><i class="lupa" aria-hidden="true"></i></button>
+      <input id="buscaCampo" type="search" placeholder="Títulos, turmas, alunos…" aria-label="Buscar curtas" autocomplete="off" />
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="destaque" id="destaque" aria-label="Curta em destaque"></section>
+    <div class="fileiras" id="fileiras"></div>
+    <section class="grade-pagina" id="gradePagina" hidden>
+      <h1 class="grade-titulo" id="gradeTitulo"></h1>
+      <div class="filtros" id="filtros"></div>
+      <div class="grade" id="grade"></div>
+      <p class="vazio" id="vazio" hidden></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p id="rodapeTexto"></p>
+    <p class="rodape-mini">Feito com carinho para a turma. Projeto de Língua Portuguesa • Todos os curtas foram feitos pelos alunos.</p>
+  </footer>
+
+  <!-- Janela de detalhes -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <article class="modal-caixa">
+      <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+      <div class="modal-capa" id="modalCapa">
+        <div class="modal-capa-info">
+          <h2 id="modalTitulo"></h2>
+          <p class="autor-obra" id="modalObra" hidden></p>
+          <div class="acoes">
+            <button class="btn btn-play" id="modalPlay"><i class="tri" aria-hidden="true"></i>Assistir</button>
+            <button class="btn-redondo" id="modalLista" aria-label="Adicionar à minha lista"></button>
+            <button class="btn-redondo" id="modalCompartilhar" aria-label="Copiar link do curta" title="Copiar link"><span aria-hidden="true">🔗</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-corpo">
+        <div class="modal-principal">
+          <p class="meta" id="modalMeta"></p>
+          <p class="sinopse" id="modalSinopse"></p>
+        </div>
+        <dl class="modal-ficha" id="modalFicha"></dl>
+      </div>
+      <div class="modal-relacionados">
+        <h3>Curtas parecidos</h3>
+        <div class="mini-grade" id="modalRelacionados"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Player -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
+    <div class="player-barra">
+      <button class="player-voltar" id="playerVoltar" aria-label="Voltar"><i class="chevron" aria-hidden="true"></i></button>
+      <span id="playerTitulo"></span>
+    </div>
+    <div class="player-tela" id="playerTela"></div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="dados/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
